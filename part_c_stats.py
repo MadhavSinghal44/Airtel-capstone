@@ -21,7 +21,9 @@ def task1(x):
     desc = [("n", len(x)), ("mean", x.mean()), ("median", x.median()),
             ("std_sample", x.std(ddof=1)), ("std_population", x.std(ddof=0)),
             ("skew", x.skew()), ("q1", q1), ("q3", q3)]
-    pd.DataFrame(desc, columns=["metric", "value"]).round(4).to_csv("outputs/descriptives.csv", index=False)
+    df_desc = pd.DataFrame(desc, columns=["metric", "value"]).round(4)
+    df_desc["value"] = df_desc["value"].map(lambda v: int(v) if float(v).is_integer() else v)
+    df_desc.to_csv("outputs/descriptives.csv", index=False)
     out = [("IQR", k, int((x > q3 + k * iqr).sum())) for k in (1.0, 1.5, 3.0)]
     z = (x - x.mean()) / x.std(ddof=0)
     out.append(("zscore", 3, int((z.abs() > 3).sum())))
