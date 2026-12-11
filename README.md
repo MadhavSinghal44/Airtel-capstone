@@ -21,6 +21,7 @@ python rag.py
 python guards.py
 python -m pytest -q tests/test_app.py 2>&1 | Out-File -Encoding utf8 outputs/pytest_app.txt
 python part_e_queue.py
+python -m streamlit run app.py      # optional: local care console on localhost
 ```
 
 `part_a_clean.py` calls `part_a_ingest.py` itself (ticket fetch, `outputs/ingest_report.json`). `schema_check.py` is imported by the cleaning script. No key or network is needed.
