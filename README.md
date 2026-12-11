@@ -14,12 +14,12 @@ python build_db.py
 python run_queries.py
 python part_b_reconcile.py
 python part_c_stats.py
-python -m pytest -q tests/test_charts.py > outputs/pytest_charts.txt
+python -m pytest -q tests/test_charts.py 2>&1 | Out-File -Encoding utf8 outputs/pytest_charts.txt
 python part_d_model.py
 python part_e_extract.py
 python rag.py
 python guards.py
-python -m pytest -q tests/test_app.py > outputs/pytest_app.txt
+python -m pytest -q tests/test_app.py 2>&1 | Out-File -Encoding utf8 outputs/pytest_app.txt
 python part_e_queue.py
 ```
 
